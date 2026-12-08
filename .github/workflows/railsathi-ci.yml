@@ -1,41 +1,41 @@
-# Name of the GitHub Actions workflow
+
 name: PROJECT CI
 
-# Decide when the workflow should run
+
 on:
-  # Run workflow when code is pushed to main
+  
   push:
     branches: [ main ]
 
-  # Run workflow when a pull request targets main
+  
   pull_request:
     branches: [ main ]
 
-# Define jobs to execute
+
 jobs:
-  # Name of the job
+  
   build:
-    # Run job on a GitHub-hosted Ubuntu machine
+    
     runs-on: ubuntu-latest
 
-    # Steps executed one by one
+  
     steps:
-      # Download repository code to the runner
+      
       - name: Check out code
         uses: actions/checkout@v4
 
-      # Display all project files
+      
       - name: List project files
         run: ls -la
 
-      # Verify required files exist
+      
       - name: Check required files
         run: |
-          # Check if README.md exists
+          
           test -f README.md || { echo "README.md is missing"; exit 1; }
-          # Check if app.js exists
+          
           test -f app.js || { echo "app.js is missing"; exit 1; }
 
-      # Display success message if previous checks pass
+      
       - name: Build message
         run: echo "RailSathi build passed"
